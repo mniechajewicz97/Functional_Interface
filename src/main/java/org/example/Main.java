@@ -328,18 +328,125 @@ public class Main {
         //Twoje zadanie:
         //stwórz funkcję, która przyjmuje jedną liczbę zmiennoprzecinkową i zwraca nową wartość powiększoną o 23%.
 
-        Function<Double, Double> cenaBrutto = number -> number * (number * 0.23);
+        Function<Double, Double> cenaBrutto = number -> number + (number * 0.23);
 
 
+        System.out.println(cenaBrutto.apply(20.5));
+        System.out.println(cenaBrutto.apply(11.5));
+        System.out.println(cenaBrutto.apply(111.2));
+
+        // druga opcja decimalami:
+
+        Function<BigDecimal, BigDecimal> cenaBrutto2 = number-> {
+            BigDecimal vat = new BigDecimal(0.23);
+            BigDecimal cenaZVat = number.multiply(vat);
+            BigDecimal brutto = number.add(cenaZVat).setScale(2, BigDecimal.ROUND_HALF_UP);
 
 
+            return brutto;
 
+        };
+        System.out.println(cenaBrutto2.apply(BigDecimal.valueOf(100.00)));
+        System.out.println(cenaBrutto2.apply(BigDecimal.valueOf(99.99)));
+        System.out.println(cenaBrutto2.apply(BigDecimal.valueOf(1675.87)));
 
+        System.out.println();
+        System.out.println("Zadanie 14 od czata");
+        System.out.println();
+        //Zadanie 4 — Predicate
+        //Masz hasło logowania i chcesz szybko sprawdzić, czy spełnia prosty warunek bezpieczeństwa: ma co najmniej 8 znaków.
+        //
+        //Twoje zadanie:
+        //stwórz funkcję, która przyjmuje napis i zwraca informację, czy długość hasła jest wystarczająca.
+        //
+        //Utrwalasz:
+        //jedno wejście, odpowiedź tylko tak albo nie.
+        //
+        //Pytanie kontrolne:
+        //czy wynik ma być tekstem? Nie.
+        //Czy ma być oceną warunku? Tak.
 
+        Predicate<String> passwordLength = password -> password.length() >= 8;
+        System.out.println(passwordLength.test("Password"));
+        System.out.println(passwordLength.test("motyka"));
+        System.out.println(passwordLength.test("dupa"));
 
+        System.out.println();
+        System.out.println("Zadanie 15 od czata");
+        System.out.println();
 
+        //Zadanie 5 — BiFunction
+        //Masz nazwę produktu i jego cenę, i chcesz złożyć z tego jeden czytelny napis, na przykład coś w stylu: „Olej silnikowy - 129.99”.
+        //
+        //Twoje zadanie:
+        //stwórz funkcję, która przyjmuje dwa argumenty:
+        //nazwę produktu i cenę,
+        //a potem zwraca jeden połączony napis w estetycznej formie.
+        //
+        //Utrwalasz:
+        //dwa wejścia, jeden wynik.
+        //
+        //Pytanie kontrolne:
+        //czy oba argumenty mają zostać użyte jednocześnie? Tak.
+        //Czy wynik ma być jednym napisem? Tak.
 
+        BiFunction<String, Integer, String> nazwaIcena = (nazwa1, cena1) -> "Produkt: " + nazwa1 + ", koszt: " + cena1;
+        System.out.println(nazwaIcena.apply("Krzesło", 200));
 
+        System.out.println();
+        System.out.println("Zadanie 16 od czata");
+        System.out.println();
+
+        // Function + warunek wewnętrzny
+        //Masz tekst reprezentujący kod rabatowy. Chcesz stworzyć funkcję, która:
+        //
+        //przyjmuje jeden napis,
+        //
+        //jeśli napis ma mniej niż 5 znaków, zwraca "Kod za krótki",
+        //
+        //jeśli ma od 5 do 10 znaków, zwraca ten kod zamieniony na wielkie litery,
+        //
+        //jeśli ma więcej niż 10 znaków, zwraca "Kod za długi".
+        //
+        //Tu musisz pomyśleć:
+        //co jest wejściem, co jest wynikiem i kiedy zwykłe przekształcenie zamienia się w kilka możliwych wyników.
+
+        String kodRabatowy = "Sush666";
+        String kodRabatowy2 = "InterfejsyFunkcyjneToWiocha";
+        String kodRabatowy3 = "dupa";
+
+        Function<String, String> walidator = text -> {
+            if (text.length() < 5) {
+            return "Kod jest za krótki!";
+            } else if  (text.length() > 10) {
+                return "Kod jest za długi!";
+            } else {
+                text = text.toUpperCase();
+            }
+            return text;
+        };
+
+        System.out.println(walidator.apply(kodRabatowy));
+        System.out.println(walidator.apply(kodRabatowy2));
+        System.out.println(walidator.apply(kodRabatowy3));
+
+        System.out.println();
+        System.out.println("Zadanie 17 od czata");
+        System.out.println();
+
+        //Predicate z kilkoma warunkami
+        //Masz login użytkownika. Chcesz sprawdzić, czy jest poprawny. Login ma być uznany za poprawny tylko wtedy, gdy:
+        //
+        //ma co najmniej 6 znaków,
+        //
+        //nie zawiera spacji,
+        //
+        //zaczyna się literą.
+        //
+        //Masz stworzyć jedną funkcję sprawdzającą to wszystko naraz.
+        //
+        //Tu trzeba pomyśleć:
+        //jak połączyć kilka warunków w jeden sensowny test i nie pomylić logiki.
 
 
 
