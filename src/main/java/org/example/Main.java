@@ -179,13 +179,13 @@ public class Main {
             if (number <= 0) {
                 return "0 results";
             }
-                String doubledText = "";
-                for (int i = 0; i < number; i++) {
-                    doubledText += text;
-                    if (i < number - 1) {
-                        doubledText += "-";
-                    }
+            String doubledText = "";
+            for (int i = 0; i < number; i++) {
+                doubledText += text;
+                if (i < number - 1) {
+                    doubledText += "-";
                 }
+            }
 
             return doubledText;
         };
@@ -225,11 +225,11 @@ public class Main {
         //Tu tylko zrobić.
 
         Consumer<Integer> numer = numerek -> {
-            if  (numerek < 0) {
+            if (numerek < 0) {
                 System.out.println(numerek + " jest liczbą ujemną");
             } else if (numerek > 0) {
                 System.out.println(numerek + " jest liczbą dodatnią");
-            } else{
+            } else {
                 System.out.println(numerek + " jest liczbą równą 0");
 
 
@@ -293,7 +293,7 @@ public class Main {
         //„Mam dwa wejścia. Co chcę z nich złożyć w jeden wynik?”
         //To jest najprostszy sens BiFunction.
 
-        BiFunction<String,String, String> polaczoneNapisy = (imie, nazwisko) -> imie + " " + nazwisko;
+        BiFunction<String, String, String> polaczoneNapisy = (imie, nazwisko) -> imie + " " + nazwisko;
         System.out.println(polaczoneNapisy.apply("Monika", "Nie"));
 
         System.out.println();
@@ -337,7 +337,7 @@ public class Main {
 
         // druga opcja decimalami:
 
-        Function<BigDecimal, BigDecimal> cenaBrutto2 = number-> {
+        Function<BigDecimal, BigDecimal> cenaBrutto2 = number -> {
             BigDecimal vat = new BigDecimal(0.23);
             BigDecimal cenaZVat = number.multiply(vat);
             BigDecimal brutto = number.add(cenaZVat).setScale(2, BigDecimal.ROUND_HALF_UP);
@@ -417,8 +417,8 @@ public class Main {
 
         Function<String, String> walidator = text -> {
             if (text.length() < 5) {
-            return "Kod jest za krótki!";
-            } else if  (text.length() > 10) {
+                return "Kod jest za krótki!";
+            } else if (text.length() > 10) {
                 return "Kod jest za długi!";
             } else {
                 text = text.toUpperCase();
@@ -448,8 +448,107 @@ public class Main {
         //Tu trzeba pomyśleć:
         //jak połączyć kilka warunków w jeden sensowny test i nie pomylić logiki.
 
+        Predicate<String> loginValidator = login ->
+                login.length() >= 6 &&
+                        !login.contains(" ") &&
+                        Character.isLetter(login.charAt(0));
+
+        System.out.println(loginValidator.test("Wanda15"));
+        System.out.println(loginValidator.test("15Fabian"));
+        System.out.println(loginValidator.test("Wan da15"));
+
+        System.out.println();
+        System.out.println("Zadanie 18 od czata");
+        System.out.println();
+        //BiFunction z decyzją logiczną
+        //Masz nazwę produktu i jego stan magazynowy jako liczbę sztuk. Chcesz zwrócić jeden komunikat tekstowy według zasad:
+        //
+        //jeśli stan wynosi 0, zwróć informację, że produkt jest niedostępny,
+        //
+        //jeśli stan jest od 1 do 5, zwróć informację, że zostało mało sztuk,
+        //
+        //jeśli stan jest większy niż 5, zwróć informację, że produkt jest dostępny.
+        //
+        //Przykładowo wynik ma być w stylu:
+        //nazwa produktu plus odpowiedni status.
+        //
+        //Tu już nie wystarczy samo sklejenie dwóch rzeczy. Trzeba podjąć decyzję na podstawie liczby.
+
+        BiFunction<String, Integer, String> stanMagazynowy = (nazwaProduktu, stan) -> {
+            if (stan == 0) {
+                return "Produkt: " + nazwaProduktu + " niedostępny";
+            } else if (stan <= 5) {
+                return "Produkt: " + nazwaProduktu + " zostały ostatnie sztuki! Ilość: " + stan;
+            } else {
+                return "Produkt: " + nazwaProduktu + " dostępny, pozostała ilość sztuk: " + stan;
+            }
+        };
+        System.out.println(stanMagazynowy.apply("Bluzka z kotem", 5));
+        System.out.println(stanMagazynowy.apply("Bluzka z bielikiem", 0));
+        System.out.println(stanMagazynowy.apply("Bluzka z kotem", 6));
 
 
+        System.out.println();
+        System.out.println("Zadanie 19 od czata");
+        System.out.println();
+        //Function licząca cenę końcową
+        //Masz cenę produktu jako liczbę. Chcesz stworzyć funkcję, która zwróci cenę końcową według takich zasad:
+        //
+        //jeśli cena jest mniejsza niż 100, dolicz 15 kosztu dostawy,
+        //
+        //jeśli cena jest od 100 do 200, dolicz 5 kosztu dostawy,
+        //
+        //jeśli cena jest większa niż 200, dostawa jest darmowa.
+        //
+        //Tu trzeba uważać na zakresy i kolejność warunków, żeby nic Ci się nie nakładało.
+
+        Function<Integer, Integer> cenaCalkowita = cena -> {
+            if (cena< 100) {
+                return cena + 15;
+            } else if (cena >= 100 && cena <= 200) {
+                return cena + 5;
+            } else {
+                return cena;
+            }
+        };
+        System.out.println(cenaCalkowita.apply(15));
+        System.out.println(cenaCalkowita.apply(150));
+        System.out.println(cenaCalkowita.apply(215));
+        System.out.println(cenaCalkowita.apply(200));
+
+        System.out.println();
+        System.out.println("Zadanie 20 od czata");
+        System.out.println();
+        //BiFunction z budowaniem opisu zamówienia
+        //Masz dwa argumenty:
+        //nazwę produktu i liczbę zamówionych sztuk.
+        //
+        //Masz zwrócić pełny opis zamówienia według zasad:
+        //
+        //jeśli liczba sztuk jest mniejsza lub równa 0, zwróć komunikat o błędnej liczbie,
+        //
+        //jeśli liczba sztuk wynosi 1, zwróć komunikat w liczbie pojedynczej,
+        //
+        //jeśli liczba sztuk jest większa niż 1, zwróć komunikat w liczbie mnogiej.
+        //
+        //Czyli wynik ma się różnić nie tylko liczbą, ale też sensem zdania.
+        //
+        //To zadanie jest dobre, bo zmusza do myślenia:
+        //nie tylko skleić dane, ale jeszcze dopasować komunikat do sytuacji.
+
+        BiFunction<String, Integer,String> opisZamowienia = (nazwaProduktu, liczba) -> {
+            if (liczba <= 0) {
+                return "Błędna liczba!";
+            } else if (liczba== 1) {
+                return nazwaProduktu + " w ilości jednej sztuki";
+            } else {
+                return nazwaProduktu + " w ilości "  + liczba + " sztuk";
+            }
+        };
+
+        System.out.println(opisZamowienia.apply("Stół", 0));
+        System.out.println(opisZamowienia.apply("Wiertarka", 1));
+        System.out.println(opisZamowienia.apply("Szminka", 2));
 
 
 
